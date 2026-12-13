@@ -66,6 +66,8 @@ public static class Dialogs
             CanResize = false,
             WindowStartupLocation = WindowStartupLocation.CenterOwner,
             ShowInTaskbar = false,
+            FontFamily = owner.FontFamily,
+            FontSize = owner.FontSize,
         };
 
         for (int i = 0; i < buttons.Length; i++)

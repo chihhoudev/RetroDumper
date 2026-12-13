@@ -49,7 +49,7 @@
              16 進表示の桁と日本語の桁が同じ格子に乗る。
         -->
         <TextBox x:Name="LogBox" IsReadOnly="True" FontSize="11"
-                 FontFamily="BIZ UDGothic, Consolas, Menlo, DejaVu Sans Mono"
+                 FontFamily="BIZ UDGothic, Consolas, Menlo, Noto Sans Mono CJK JP, DejaVu Sans Mono"
                  AcceptsReturn="True" TextWrapping="NoWrap"
                  VerticalContentAlignment="Top" />
       </DockPanel>
