@@ -1,3 +1,34 @@
+
+## このフォークについて
+
+このブランチでは Linux / libusb 対応を追加しています。
+
+### 現在の確認環境
+
+- Manjaro Linux
+- .NET 9 / Avalonia
+- libusb-1.0
+
+### ビルド
+
+Linux用のビルドスクリプトを用意しています。
+
+### 注意事項
+
+- Linux以外は未検証
+- libusb はシステムにインストールされたものを使用します
+- udev設定が必要です
+
+### udevの設定例
+
+`/etc/udev/rules.d/99-retrofreak.rules`
+
+```ini
+SUBSYSTEM=="usb", ATTR{idVendor}=="f00d", ATTR{idProduct}=="1337", MODE="0666"
+```
+
+以下は、オリジナルのREADMEです。
+
 # RetroDumper
 
 レトロフリーク カートリッジアダプタを PC に直結して ROM を吸い出すアプリ。  
