@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    libusb-1.0 経由で RFCA と話すための経路。
+
+    **Core からは切り離してある。**
+    Core には P/Invoke を置かない方針なので、libusb を叩くものは
+    こちらに寄せる。Core も WPF 版 (src/RetroDumper.App) も
+    このプロジェクトを参照していない。
+
+    ソリューションにも入れていない。tools/RfcaLab と同じ扱いで、
+    Windows 側のビルドと CI に一切触らせないためである。
+    使うときは別に建てる:
+
+      dotnet build src/RetroDumper.Libusb -c Release
+  -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <!-- libusb の構造体やバッファを直接ポインタで扱うために要る -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <!-- Core の IRfcaByteChannel を実装する。逆向きの参照は無い。 -->
+  <ItemGroup>
+    <ProjectReference Include="..\RetroDumper.Core\RetroDumper.Core.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -17,6 +17,7 @@ using RetroDumper.Core.Snes;
 using RetroDumper.Core.Transport;
 using RetroDumper.Core.Util;
 using RetroDumper.Mac;
+using RetroDumper.Libusb;
 
 namespace RetroDumper.Ui;
 
@@ -113,6 +114,11 @@ public partial class MainWindow : Window
             ports.Add(MacUsbAdapter.EntryName);
             Log($"USB でアダプタを見つけました: {MacUsbAdapter.EntryName}");
         }
+        else if (LibUsbAdapter.IsPresent())
+        {
+            ports.Add(LibUsbAdapter.EntryName);
+            Log($"USB でアダプタを見つけました: {LibUsbAdapter.EntryName}");
+        }
 
         PortCombo.ItemsSource = ports;
 
@@ -129,9 +135,14 @@ public partial class MainWindow : Window
     /// 待ち時間の既定値は RfcaLink が持っているので、こちらでは触らない。
     /// </summary>
     private static RfcaLink CreateLink(string entry)
-        => MacUsbAdapter.Matches(entry)
-            ? new RfcaLink(MacUsbAdapter.Create())
-            : new RfcaLink(entry);
+    {
+        if (MacUsbAdapter.Matches(entry))
+            return new RfcaLink(MacUsbAdapter.Create());
+        if (LibUsbAdapter.Matches(entry))
+            return new RfcaLink(LibUsbAdapter.Create());
+        
+        return new RfcaLink(entry); 
+    }
 
     private async void AutoDetectPort_Click(object? sender, RoutedEventArgs e)
     {
@@ -152,6 +163,14 @@ public partial class MainWindow : Window
             {
                 RefreshPorts();
                 PortCombo.SelectedItem = MacUsbAdapter.EntryName;
+                Log($"USB でアダプタを検出しました。接続します。");
+                Connect_Click(sender, e);
+                return;
+            }
+            if (LibUsbAdapter.IsPresent())
+            {
+                RefreshPorts();
+                PortCombo.SelectedItem = LibUsbAdapter.EntryName;
                 Log($"USB でアダプタを検出しました。接続します。");
                 Connect_Click(sender, e);
                 return;

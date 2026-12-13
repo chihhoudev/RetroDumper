@@ -66,6 +66,14 @@
       Windows では 1 行も実行されない。
     -->
     <ProjectReference Include="..\RetroDumper.Mac\RetroDumper.Mac.csproj" />
+
+    <!--
+      libusb 用の通り道。
+      libusb 側では OS 縛りをせず、対応 OS を増やすときは
+      LibUsbAdapter の OperatingSystem.IsLinux() に追記する方針。
+      Windows や macOS では 1 行も実行されない。
+    -->
+    <ProjectReference Include="..\RetroDumper.Libusb\RetroDumper.Libusb.csproj" />
   </ItemGroup>
 
 </Project>
